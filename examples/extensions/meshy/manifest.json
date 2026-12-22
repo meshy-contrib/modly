@@ -1,0 +1,30 @@
+{
+  "id": "meshy",
+  "name": "Meshy",
+  "description": "Opt-in image-to-GLB generation. Uploads input images to Meshy's cloud API (api.meshy.ai) using your own MESHY_API_KEY.",
+  "version": "0.1.0",
+  "author": "Meshy",
+  "generator_class": "MeshyGenerator",
+  "tags": ["image-to-3d", "cloud"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Meshy",
+      "input": "image",
+      "output": "mesh",
+      "params_schema": [
+        {
+          "id": "should_texture",
+          "label": "Generate Texture",
+          "type": "select",
+          "default": "on",
+          "options": [
+            { "value": "on", "label": "On" },
+            { "value": "off", "label": "Off" }
+          ],
+          "tooltip": "Generate textures with Meshy. Turn off for a geometry-only GLB."
+        }
+      ]
+    }
+  ]
+}
